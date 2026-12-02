@@ -11,8 +11,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  test:
-    name: Run Black Box Tests (ISO/IEC 25010:2023)
+  api-baseline-test:
+    name: Node.js API & Baseline Tests (ISO/IEC 25010:2023)
     runs-on: ubuntu-latest
 
     steps:
@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Execute Automated Black Box Test Suite
+      - name: Execute Automated Black Box API Test Suite
         run: |
           node tests/run-blackbox-tests.js
 
@@ -35,3 +35,28 @@ jobs:
           name: automated-qa-results
           path: reports/automated-test-results.json
 
+  cypress-e2e-test:
+    name: Cypress E2E Black Box Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js Runtime
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Cypress E2E Tests
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          headless: true
+
+      - name: Upload Cypress Screenshots on Failure
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots

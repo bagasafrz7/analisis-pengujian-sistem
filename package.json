@@ -1,0 +1,21 @@
+{
+  "name": "analisis-pengujian-sistem",
+  "version": "1.0.0",
+  "description": "Analisis Pengujian Kualitas dan Fungsionalitas Platform Galeri.art (ISO/IEC 25010:2023 & ISO/IEC/IEEE 29119) menggunakan Cypress & Node.js.",
+  "private": true,
+  "scripts": {
+    "test": "cypress run",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test:api": "node tests/run-blackbox-tests.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bagasafrz7/analisis-pengujian-sistem.git"
+  },
+  "author": "Bagas Afrizal & Tim QA 07TPLE004",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  }
+}

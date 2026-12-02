@@ -23,7 +23,7 @@ Repositori ini menyajikan laporan penjaminan mutu dan pengujian sistem menyeluru
 | **Kategori Sistem** | E-Commerce & Marketplace Kurasi Karya Seni Nusantara (Skala Menengah) |
 | **Arsitektur Teknologi**| Next.js (React Server Components), Auth.js (NextAuth), Material UI, Nginx |
 | **Fitur Kunci Diuji** | Autentikasi Pengguna (Login Passwordless & Register), CSRF Security, Katalog Karya (`/artworks`), Filter Harga & Kategori, Direktori Seniman (`/artists`) |
-| **Metode Pengujian** | **Black Box Testing** (Manual Functional & Automated Script) |
+| **Metode Pengujian** | **Black Box Testing** (Manual UAT, Cypress E2E & Node.js API Script) |
 | **Standar Mutu Acuan** | **ISO/IEC 25010:2023** (*SQuaRE*) & **ISO/IEC/IEEE 29119** (*Software Testing*) |
 | **Batas Laporan (H-7)**| **Sabtu, 12 Desember 2026 (23:59 WIB)** |
 | **Pelaksanaan UAS** | **Sabtu, 19 Desember 2026** |
@@ -52,7 +52,7 @@ Berdasarkan silabus dan materi perkuliahan resmi mata kuliah **Testing & QA Pera
 | **Pertemuan 5–6:** Hierarki Pengujian (Unit & Integration) | Analisis keterpaduan komponen autentikasi, token CSRF, dan formulir pencarian lintas komponen antarmuka. | [laporan-lengkap-pengujian-sistem.md](laporan-lengkap-pengujian-sistem.md) |
 | **Pertemuan 7–8:** Pengujian Fungsional & Non-Fungsional | Evaluasi fungsionalitas tombol masuk, navigasi katalog karya, serta pengujian non-fungsional performa efisiensi dan kompatibilitas antarmuka. | [02-metrik-kualitas-iso-25010-2023.md](docs/02-metrik-kualitas-iso-25010-2023.md) |
 | **Pertemuan 9:** User Acceptance Testing (UAT) | Penyusunan dokumen formal UAT berstandar silabus P9, kuesioner skala Likert penerimaan sistem, serta lembar kerja eksekusi pengujian manual untuk seluruh 4 anggota kelompok. | [05-dokumen-uat-dan-pengujian-manual.md](docs/05-dokumen-uat-dan-pengujian-manual.md) |
-| **Pertemuan 10:** Otomatisasi Pengujian (Automation) | Pengembangan skrip automasi pengujian E2E mandiri berbasis Node.js Native API (`tests/run-blackbox-tests.js`) terintegrasi pada GitHub Actions CI/CD. | [run-blackbox-tests.js](tests/run-blackbox-tests.js) |
+| **Pertemuan 10:** Otomatisasi Pengujian (Automation) | Pengembangan pengujian E2E berbasis **Cypress** (`cypress/e2e/galeri-art-blackbox.cy.js`) dan skrip Node.js Native API (`tests/run-blackbox-tests.js`) terintegrasi pada GitHub Actions CI/CD. | [galeri-art-blackbox.cy.js](cypress/e2e/galeri-art-blackbox.cy.js) |
 | **Pertemuan 11:** Pengujian Regresi (Regression Testing) | Menjalankan ulang suite pengujian otomatis secara berkala setiap ada pembaruan kode guna mendeteksi efek samping perubahan. | [.github/workflows/qa-tests.yml](.github/workflows/qa-tests.yml) |
 | **Pertemuan 12:** Pengujian API (API Testing) | Pengujian endpoint otentikasi internal NextAuth (`/api/auth/csrf` dan `/api/auth/callback/credentials`) untuk validasi token kriptografis. | [automated-test-report.md](reports/automated-test-report.md) |
 | **Pertemuan 13:** Pengujian Performa (Performance Testing) | Pengukuran waktu respon server (TTFB) dan total waktu muat halaman katalog karya seni (Tercatat ~168 ms s.d. 245 ms, jauh di bawah batas $< 3.5\text{s}$). | [dashboard.html](reports/dashboard.html) |
@@ -115,7 +115,14 @@ analisis-pengujian-sistem/
 │   ├── automated-test-results.json            # Data mentah eksekusi pengujian (JSON)
 │   ├── wawancara-qa-profesional.md            # Transkrip lengkap wawancara Senior QA Engineer
 │   └── dashboard.html                         # Dashboard visual interaktif hasil uji ISO 25010
-├── tests/                                     # Kode sumber skrip automasi pengujian
+├── cypress/                                   # Suite pengujian otomatis E2E berbasis Cypress
+│   ├── e2e/
+│   │   └── galeri-art-blackbox.cy.js          # 11 skenario uji UI/E2E Black Box Galeri.art
+│   └── support/
+│       └── e2e.js                             # Konfigurasi dukungan global Cypress
+├── cypress.config.js                          # Konfigurasi Cypress (baseUrl, viewport, timeout)
+├── package.json                               # Manifest dependensi & skrip npm Cypress
+├── tests/                                     # Kode sumber skrip automasi API/HTTP ringan
 │   └── run-blackbox-tests.js                  # Skrip runner pengujian otomatis (Node.js)
 ├── timeline/                                  # Rencana kerja & visualisasi jadwal proyek
 │   ├── timeline-qa-galeri-art.pdf             # Dokumen timeline resmi format PDF (Gantt Chart)
@@ -129,14 +136,34 @@ analisis-pengujian-sistem/
 
 ## ⚡ Cara Menjalankan Skrip Pengujian Otomatis
 
-Skrip pengujian otomatis dibangun menggunakan Node.js Native API sehingga dapat langsung dieksekusi tanpa instalasi pustaka eksternal yang rumit:
+Pengujian otomatis proyek ini terdiri dari dua lapis: **Cypress End-to-End (E2E) Browser Testing** dan **Node.js Native API Baseline Testing**.
+
+### 1. Pengujian E2E Browser dengan Cypress (Rekomendasi Utama)
+Pastikan dependensi sudah terpasang terlebih dahulu:
 
 ```bash
-# Jalankan suite pengujian otomatis Black Box testing
-node tests/run-blackbox-tests.js
+# Instal dependensi (hanya perlu sekali saat pertama kali clone)
+npm install
+
+# Jalankan seluruh skenario Cypress secara headless di terminal
+npm run cy:run
+
+# Atau buka tampilan interaktif Cypress Test Runner (GUI)
+npm run cy:open
 ```
 
-Hasil pengujian otomatis akan langsung dicetak pada terminal dan disimpan ke berkas `reports/automated-test-results.json`. Untuk melihat visualisasi dashboard, buka berkas `reports/dashboard.html` di peramban web (browser).
+> **Catatan macOS / Terminal IDE:** Jika menjalankan dari terminal terintegrasi IDE berbasis Electron (yang menyetel variabel `ELECTRON_RUN_AS_NODE=1`), jalankan dengan `env -u ELECTRON_RUN_AS_NODE npx cypress run`.
+
+### 2. Pengujian Cepat API & HTTP Baseline (Node.js Native)
+Skrip ringan tanpa dependensi eksternal untuk verifikasi cepat status HTTP, CSRF, dan waktu respon:
+
+```bash
+# Jalankan suite pengujian otomatis API/HTTP baseline
+npm run test:api
+# atau: node tests/run-blackbox-tests.js
+```
+
+Hasil pengujian API akan langsung dicetak pada terminal dan disimpan ke berkas `reports/automated-test-results.json`. Untuk melihat visualisasi dashboard, buka berkas `reports/dashboard.html` di peramban web (browser).
 
 ---
 
