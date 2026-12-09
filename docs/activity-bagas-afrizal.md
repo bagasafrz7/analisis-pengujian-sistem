@@ -54,3 +54,7 @@
   - Memasang dan mengonfigurasi **Cypress** (`cypress.config.js`, `package.json`, `cypress/e2e/galeri-art-blackbox.cy.js`) sebagai framework pengujian otomatis End-to-End (E2E) browser sesuai pilihan modul perkuliahan.
   - Menjalankan verifikasi suite Cypress (11 skenario uji E2E mencakup navigasi, validasi form EP, proteksi CSRF, pencarian, filter harga, BVA 250 karakter, sanitasi XSS, direktori seniman, detail karya + estimasi ongkir, dan monitoring defect `DEF-001`) dengan hasil 11/11 lulus.
   - Memperbarui pipeline CI/CD GitHub Actions (`.github/workflows/qa-tests.yml`) agar menjalankan suite API Node.js dan Cypress E2E secara otomatis.
+
+* **09 Desember 2026:**
+  - Memperluas cakupan pengujian otomatis Cypress (`cypress/e2e/galeri-art-blackbox.cy.js`) menjadi **9 modul (21 skenario uji E2E)**, menambahkan filter kategori, pengurutan (*sorting*), profil detail seniman, aksi keranjang belanja (`/cart`), komparasi antar karya, halaman informasi & `/visual-search`, responsivitas mobile, performa endpoint ISO 25010, dan *error handling* slug seniman.
+  - Menjalankan ulang eksekusi seluruh suite Cypress terhadap `https://galeri.art/` dengan hasil **21/21 skenario lulus (100% Pass)**.

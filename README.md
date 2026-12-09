@@ -117,7 +117,7 @@ analisis-pengujian-sistem/
 │   └── dashboard.html                         # Dashboard visual interaktif hasil uji ISO 25010
 ├── cypress/                                   # Suite pengujian otomatis E2E berbasis Cypress
 │   ├── e2e/
-│   │   └── galeri-art-blackbox.cy.js          # 11 skenario uji UI/E2E Black Box Galeri.art
+│   │   └── galeri-art-blackbox.cy.js          # 9 modul (21 skenario uji) UI/E2E Black Box Galeri.art
 │   └── support/
 │       └── e2e.js                             # Konfigurasi dukungan global Cypress
 ├── cypress.config.js                          # Konfigurasi Cypress (baseUrl, viewport, timeout)

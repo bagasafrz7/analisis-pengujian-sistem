@@ -88,7 +88,7 @@ Pengujian dilakukan secara murni menggunakan metode **Black Box Testing** dari p
 ### 3.2 Pendekatan Eksekusi: Manual & Otomatis
 * **Manual Testing (UAT):** Eksplorasi interaksi UI alur penuh 21 skenario fitur oleh seluruh 4 anggota tim pada peramban desktop dan mobile (`docs/dokumen-uat-galeri-art.xlsx`), termasuk alur login Google OAuth/OTP dan checkout yang berinteraksi dengan data produksi.
 * **Automated Testing (Cypress E2E & Node.js API):**
-  - **Cypress E2E (`cypress/e2e/galeri-art-blackbox.cy.js`):** Otomatisasi browser E2E untuk menguji navigasi beranda, validasi form login/register (EP), proteksi CSRF, pencarian & filter katalog, direktori seniman, halaman detail produk, input estimasi ongkir, sanitasi XSS, dan pemantauan galat slug `DEF-001`.
+  - **Cypress E2E (`cypress/e2e/galeri-art-blackbox.cy.js`):** Otomatisasi browser E2E (9 modul / 21 skenario uji) mencakup navigasi beranda, validasi form login/register (EP), proteksi CSRF, pencarian, filter harga & kategori, *sorting*, direktori & detail seniman, detail produk + estimasi ongkir, keranjang (`/cart`), komparasi karya, halaman informasi & visual search, sanitasi XSS, responsivitas mobile, performa, serta pemantauan galat slug `DEF-001`.
   - **Node.js Native API (`tests/run-blackbox-tests.js`):** Skrip baseline ringan untuk verifikasi 12 parameter status HTTP, token CSRF, dan kecepatan respon server.
 
 ---
