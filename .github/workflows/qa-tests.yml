@@ -47,12 +47,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
       - name: Run Cypress E2E Tests
         uses: cypress-io/github-action@v6
         with:
           browser: chrome
-          headless: true
 
       - name: Upload Cypress Screenshots on Failure
         uses: actions/upload-artifact@v4
