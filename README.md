@@ -6,7 +6,7 @@
 ![SINTA Accredited](https://img.shields.io/badge/Reference-SINTA%202%20%26%203-purple)
 ![License MIT](https://img.shields.io/badge/License-MIT-orange)
 
-Dokumentasi komprehensif proyek tugas besar mata kuliah **Testing & Quality Assurance (QA)** — Semester 7, Program Studi Teknik Informatika, Universitas Pamulang (Tahun Akademik Ganjil 2026/2027).
+Dokumentasi komprehensif proyek tugas besar mata kuliah **Testing dan QA Perangkat Lunak** — Semester 7, Program Studi Teknik Informatika, Universitas Pamulang (Tahun Akademik Ganjil 2026/2027).
 
 ---
 
@@ -16,7 +16,7 @@ Repositori ini menyajikan laporan penjaminan mutu dan pengujian sistem menyeluru
 
 | Parameter Proyek | Informasi Rinci |
 | :--- | :--- |
-| **Mata Kuliah** | Testing & Quality Assurance (QA) — 07TPLE004 |
+| **Mata Kuliah** | Testing dan QA Perangkat Lunak — 07TPLE004 |
 | **Dosen Pengampu** | **Asep Erlan Maulana, S.Kom., M.Kom.** |
 | **Semester / Kampus** | 7 (Tujuh) / Universitas Pamulang |
 | **Objek Penelitian** | **Platform Galeri** ([https://galeri.art/](https://galeri.art/)) |
@@ -27,6 +27,7 @@ Repositori ini menyajikan laporan penjaminan mutu dan pengujian sistem menyeluru
 | **Standar Mutu Acuan** | **ISO/IEC 25010:2023** (*SQuaRE*) & **ISO/IEC/IEEE 29119** (*Software Testing*) |
 | **Batas Laporan (H-7)**| **Sabtu, 12 Desember 2026 (23:59 WIB)** |
 | **Pelaksanaan UAS** | **Sabtu, 19 Desember 2026** |
+| **Laporan Akhir Resmi**| 📕 **[Buka Laporan Akhir (PDF)](laporan-akhir-pengujian-sistem.pdf)** \| 📘 **[Unduh Laporan Akhir (Word .docx)](laporan-akhir-pengujian-sistem.docx)** |
 
 ---
 
@@ -43,7 +44,7 @@ Repositori ini menyajikan laporan penjaminan mutu dan pengujian sistem menyeluru
 
 ## 📑 Audit Kepatuhan terhadap Silabus Kuliah (Pertemuan 1 – 16)
 
-Berdasarkan silabus dan materi perkuliahan resmi mata kuliah **Testing & QA Perangkat Lunak** (Universitas Pamulang - Dosen: Asep Erlan Maulana, S.Kom., M.Kom.), proyek pengujian ini telah diaudit dan mengimplementasikan seluruh kompetensi materi secara komprehensif:
+Berdasarkan silabus dan materi perkuliahan resmi mata kuliah **Testing dan QA Perangkat Lunak** (Universitas Pamulang - Dosen: Asep Erlan Maulana, S.Kom., M.Kom.), proyek pengujian ini telah diaudit dan mengimplementasikan seluruh kompetensi materi secara komprehensif:
 
 | Pertemuan / Topik Perkuliahan | Implementasi Nyata dalam Proyek Ini | Berkas Acuan |
 | :--- | :--- | :--- |
@@ -120,7 +121,9 @@ Seluruh berkas telah distandarisasi menggunakan penamaan bersih (*clean kebab-ca
 ```
 analisis-pengujian-sistem/
 ├── README.md                                  # Pintu masuk utama & ringkasan eksekutif proyek
-├── laporan-lengkap-pengujian-sistem.md        # Naskah akademik lengkap BAB I s.d. BAB V + Daftar Pustaka
+├── laporan-akhir-pengujian-sistem.pdf         # Laporan Akhir Resmi standar akademik (bisa dibuka langsung di GitHub)
+├── laporan-akhir-pengujian-sistem.docx        # Laporan Akhir Resmi format Microsoft Word (.docx)
+├── laporan-lengkap-pengujian-sistem.md        # Naskah laporan versi Markdown BAB I s.d. BAB V + Daftar Pustaka
 ├── presentasi-pengujian-sistem.md             # Panduan slide presentasi & speaking notes sidang UAS
 ├── docs/                                      # Dokumen standar penjaminan mutu ISO & UAT
 │   ├── 01-test-plan-iso-29119.md              # Dokumen Rencana Pengujian (Test Plan & Strategy)

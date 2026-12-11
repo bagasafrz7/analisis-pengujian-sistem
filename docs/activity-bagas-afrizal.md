@@ -4,7 +4,7 @@
 * **Nama Lengkap:** Bagas Afrizal
 * **NIM:** `231011400204`
 * **Peran Tim:** Project Lead
-* **Mata Kuliah:** Testing & Quality Assurance Perangkat Lunak (07TPLE004)
+* **Mata Kuliah:** Testing dan QA Perangkat Lunak (07TPLE004)
 * **Dosen Pengampu:** Asep Erlan Maulana, S.Kom., M.Kom.
 * **Objek Penelitian:** Platform Galeri.art (https://galeri.art/)
 
@@ -62,3 +62,5 @@
 * **11 Desember 2026:**
   - Menyelesaikan wawancara praktisi QA profesional bersama **Luqman Hanung Asidiq** (*Software Quality Engineer / QA Specialist*, pengalaman 4 tahun) dan mengarsipkan bukti rekaman video pada Google Drive.
   - Memperbarui resume wawancara dan identitas narasumber pada `README.md`, `reports/wawancara-qa-profesional.md`, `laporan-lengkap-pengujian-sistem.md`, dan `presentasi-pengujian-sistem.md`.
+  - Menyusun Laporan Akhir Tugas Besar berstandar penulisan akademik Universitas Pamulang yang mengacu pada modul perkuliahan Pertemuan 1 s.d. 16 dalam format **Microsoft Word** (`laporan-akhir-pengujian-sistem.docx`) dan **PDF** (`laporan-akhir-pengujian-sistem.pdf`) dengan logo resmi Universitas Pamulang, tipografi hitam formal, serta menautkannya di `README.md`.
+  - Menyelesaikan seluruh 21 skenario pengujian manual UAT alur penuh (`UAT-01` s.d. `UAT-21`) pada `docs/dokumen-uat-galeri-art.xlsx` (total rekap tim 84/84 skenario tereksekusi) dan menyinkronkan data rekapitulasi terbaru ke Laporan Akhir.

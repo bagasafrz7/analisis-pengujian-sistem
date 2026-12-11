@@ -6,7 +6,7 @@
 
 ### 🖥️ Slide 1: Judul & Identitas Proyek
 * **Judul Penelitian:** Analisis Pengujian Kualitas dan Fungsionalitas Platform Galeri.art Menggunakan Metode Black Box Testing Berdasarkan Standar ISO/IEC 25010:2023
-* **Mata Kuliah:** Testing & Quality Assurance (Semester 7)
+* **Mata Kuliah:** Testing dan QA Perangkat Lunak (Semester 7)
 * **Program Studi:** Teknik Informatika, Universitas Pamulang
 * **Anggota Kelompok:**
   1. Bagas Afrizal (231011400204)
@@ -71,13 +71,17 @@
 
 ---
 
-### 🖥️ Slide 7: Hasil Wawancara Praktisi QA Profesional
-* **Narasumber:** Raditya Pratama, S.Kom. (Senior QA Engineer di industri FinTech & E-Commerce, 6+ tahun pengalaman).
-* **Poin Kunci Hasil Wawancara:**
-  1. *Validasi Pendekatan:* Praktisi membenarkan bahwa pengujian Black Box pada platform yang memiliki modul login/register memberikan bobot pengujian yang sangat realistis di industri.
-  2. *Bobot Temuan DEF-001:* Praktisi memvalidasi bahwa bug HTTP 500 pada rute dinamis merupakan cacat arsitektur penting yang menurunkan reputasi SEO dan kenyamanan pengguna.
-  3. *Relevansi ISO 25010:* Standar ISO 25010:2023 tetap menjadi rujukan utama industri dalam menyusun *Quality Gates*.
-> **Speaking Notes:** *"Senior QA Engineer yang kami wawancarai mengonfirmasi bahwa temuan defect HTTP 500 ini sangat penting di industri e-commerce dan memvalidasi metode Black Box yang kami gunakan."*
+### 🖥️ Slide 7: Wawancara Praktisi QA Profesional
+* **Narasumber:** **Luqman Hanung Asidiq** (*Software Quality Engineer / QA Specialist*, **4 tahun** pengalaman di Manual & Automation Testing).
+* **Profil & Bukti Dokumentasi:**
+  * LinkedIn: [linkedin.com/in/luqmanhanung](https://www.linkedin.com/in/luqmanhanung/)
+  * Video Rekaman Wawancara: [Google Drive Rekaman Wawancara](https://drive.google.com/drive/folders/1Jyo641S_dhwl9WTi77P6zDbTgAIvbWb0?usp=sharing)
+  * Dokumen Resume: `reports/wawancara-qa-profesional.md`
+* **Fokus Pembahasan Wawancara:**
+  1. Pengalaman 4 tahun di industri QA (Manual, Web/Mobile Automation, API Testing).
+  2. Relevansi *Black Box Testing* (*EP & BVA*) dan implementasi **Cypress** untuk aplikasi produksi.
+  3. Standar mutu **ISO/IEC 25010:2023** & evaluasi dampak bug **HTTP 500 (`DEF-001`)**.
+> **Speaking Notes:** *"Untuk memvalidasi metodologi pengujian kami dengan standar industri nyata, kami juga telah mewawancarai praktisi QA profesional Mas Luqman Hanung Asidiq yang berpengalaman 4 tahun di bidang Quality Assurance. Rekaman video dan resume lengkapnya tersedia pada repositori."*
 
 ---
 
