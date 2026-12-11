@@ -89,6 +89,30 @@ Sesuai silabus perkuliahan dan instruksi penugasan di mana **setiap anggota waji
 
 ---
 
+## 🎙️ Resume Wawancara Praktisi Quality Assurance (QA) Profesional
+
+Sebagai bagian dari validasi akademis terhadap praktik industri nyata, kelompok telah melaksanakan sesi wawancara bersama praktisi QA profesional dengan detail sebagai berikut:
+
+| Atribut Narasumber | Informasi |
+| :--- | :--- |
+| **Nama Narasumber** | **Luqman Hanung Asidiq** |
+| **Profesi / Bidang** | Software Quality Engineer / Quality Assurance Specialist |
+| **Pengalaman Kerja** | **4 Tahun** di bidang Software Testing & QA (Manual & Automation) |
+| **Keahlian Teknis** | Manual Testing, Web Automation (Cypress, Selenium, Cucumber), Mobile Automation (Appium), API Testing (Postman, Rest Assured, Serenity BDD), Katalon Studio, & Apache JMeter |
+| **Profil LinkedIn** | [https://www.linkedin.com/in/luqmanhanung/](https://www.linkedin.com/in/luqmanhanung/) |
+| **Bukti Video Wawancara** | 🎥 **[Buka Folder Rekaman Video di Google Drive](https://drive.google.com/drive/folders/1Jyo641S_dhwl9WTi77P6zDbTgAIvbWb0?usp=sharing)** |
+| **Dokumen Resume Lengkap** | 📄 **[reports/wawancara-qa-profesional.md](reports/wawancara-qa-profesional.md)** *(Pedoman: [04-pedoman-wawancara-qa.md](docs/04-pedoman-wawancara-qa.md))* |
+
+### 📝 Kerangka Resume Pembahasan Wawancara
+1. **Profil & Pengalaman Praktisi:** Pemetaan peran QA Engineer (pengalaman 4 tahun) dalam mengawal kualitas aplikasi web, API, maupun mobile di siklus rilis industri.
+2. **Metodologi Pengujian & Otomasi (Black Box, EP, BVA & Cypress):** Validasi kesesuaian metode *Black Box Testing* (*Equivalence Partitioning* & *Boundary Value Analysis*) serta peran otomasi web seperti Cypress pada aplikasi modern tanpa akses kode sumber internal.
+3. **Standar Mutu ISO/IEC 25010 & Tinjauan Temuan `DEF-001`:** Perspektif industri mengenai penerapan standar mutu perangkat lunak dan evaluasi tingkat dampak *Unhandled Server Exception (HTTP 500)* pada rute dinamis Galeri.art.
+4. **Saran Karier & Praktik Terbaik untuk Mahasiswa:** Kompetensi kunci yang perlu dikuasai mahasiswa tingkat akhir (perancangan *test case*, pelaporan *defect*, dan automasi pengujian).
+
+> **Catatan Dokumentasi:** Rekaman video telah diarsipkan pada tautan Google Drive di atas. Poin jawaban verbatim/ringkasan spesifik hasil rekaman dapat dilengkapi langsung ke dalam berkas [reports/wawancara-qa-profesional.md](reports/wawancara-qa-profesional.md).
+
+---
+
 ## 📂 Peta Navigasi Berkas Penting (Project Directory Map)
 
 Seluruh berkas telah distandarisasi menggunakan penamaan bersih (*clean kebab-case* tanpa underscore):

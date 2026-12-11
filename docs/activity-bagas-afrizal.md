@@ -58,3 +58,7 @@
 * **09 Desember 2026:**
   - Memperluas cakupan pengujian otomatis Cypress (`cypress/e2e/galeri-art-blackbox.cy.js`) menjadi **9 modul (21 skenario uji E2E)**, menambahkan filter kategori, pengurutan (*sorting*), profil detail seniman, aksi keranjang belanja (`/cart`), komparasi antar karya, halaman informasi & `/visual-search`, responsivitas mobile, performa endpoint ISO 25010, dan *error handling* slug seniman.
   - Menjalankan ulang eksekusi seluruh suite Cypress terhadap `https://galeri.art/` dengan hasil **21/21 skenario lulus (100% Pass)**.
+
+* **11 Desember 2026:**
+  - Menyelesaikan wawancara praktisi QA profesional bersama **Luqman Hanung Asidiq** (*Software Quality Engineer / QA Specialist*, pengalaman 4 tahun) dan mengarsipkan bukti rekaman video pada Google Drive.
+  - Memperbarui resume wawancara dan identitas narasumber pada `README.md`, `reports/wawancara-qa-profesional.md`, `laporan-lengkap-pengujian-sistem.md`, dan `presentasi-pengujian-sistem.md`.
