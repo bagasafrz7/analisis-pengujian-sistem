@@ -22,12 +22,12 @@ Repositori ini menyajikan laporan penjaminan mutu dan pengujian sistem menyeluru
 | **Objek Penelitian** | **Platform Galeri** ([https://galeri.art/](https://galeri.art/)) |
 | **Kategori Sistem** | E-Commerce & Marketplace Kurasi Karya Seni Nusantara (Skala Menengah) |
 | **Arsitektur Teknologi**| Next.js (React Server Components), Auth.js (NextAuth), Material UI, Nginx |
-| **Fitur Kunci Diuji** | Autentikasi Pengguna (Login Passwordless & Register), CSRF Security, Katalog Karya (`/artworks`), Filter Harga & Kategori, Direktori Seniman (`/artists`) |
+| **Fitur Kunci Diuji** | Login & Register (Email / Google), List Karya (`/artworks`), List Seniman (`/artists`), Pencarian, Filter & Sorting Karya, Detail Karya, Estimasi Ongkir, Komparasi Antar Karya, Add to Cart, Order/Checkout, Detail Transaksi |
 | **Metode Pengujian** | **Black Box Testing** (Manual UAT, Cypress E2E & Node.js API Script) |
 | **Standar Mutu Acuan** | **ISO/IEC 25010:2023** (*SQuaRE*) & **ISO/IEC/IEEE 29119** (*Software Testing*) |
 | **Batas Laporan (H-7)**| **Sabtu, 12 Desember 2026 (23:59 WIB)** |
 | **Pelaksanaan UAS** | **Sabtu, 19 Desember 2026** |
-| **Laporan Akhir Resmi**| 📕 **[Buka Laporan Akhir (PDF)](laporan-akhir-pengujian-sistem.pdf)** \| 📘 **[Unduh Laporan Akhir (Word .docx)](laporan-akhir-pengujian-sistem.docx)** |
+| **Laporan Akhir Resmi**| 📕 **[Buka Laporan Tugas Akhir (PDF)](laporan-tugas-akhir-galeri-art.pdf)** \| 📘 **[Unduh Laporan Tugas Akhir (Word .docx)](laporan-tugas-akhir-galeri-art.docx)** |
 
 ---
 
@@ -50,7 +50,7 @@ Berdasarkan silabus dan materi perkuliahan resmi mata kuliah **Testing dan QA Pe
 | :--- | :--- | :--- |
 | **Pertemuan 1–2:** Konsep Testing, QA vs QC, STLC | Penerapan Software Testing Life Cycle (STLC) terstruktur mulai dari perencanaan, analisis kebutuhan, perancangan kasus uji, eksekusi, hingga evaluasi akhir. | [01-test-plan-iso-29119.md](docs/01-test-plan-iso-29119.md) |
 | **Pertemuan 3–4:** Strategi Black Box Testing (EP & BVA) | Pemilihan metode Black Box pada portal produksi Galeri.art menggunakan teknik *Equivalence Partitioning* (valid/invalid email login & kategori) dan *Boundary Value Analysis* (string panjang 250 karakter). | [03-test-cases-black-box.md](docs/03-test-cases-black-box.md) |
-| **Pertemuan 5–6:** Hierarki Pengujian (Unit & Integration) | Analisis keterpaduan komponen autentikasi, token CSRF, dan formulir pencarian lintas komponen antarmuka. | [laporan-lengkap-pengujian-sistem.md](laporan-lengkap-pengujian-sistem.md) |
+| **Pertemuan 5–6:** Hierarki Pengujian (Unit & Integration) | Analisis keterpaduan komponen autentikasi, token CSRF, dan formulir pencarian lintas komponen antarmuka. | [laporan-tugas-akhir-galeri-art.pdf](laporan-tugas-akhir-galeri-art.pdf) |
 | **Pertemuan 7–8:** Pengujian Fungsional & Non-Fungsional | Evaluasi fungsionalitas tombol masuk, navigasi katalog karya, serta pengujian non-fungsional performa efisiensi dan kompatibilitas antarmuka. | [02-metrik-kualitas-iso-25010-2023.md](docs/02-metrik-kualitas-iso-25010-2023.md) |
 | **Pertemuan 9:** User Acceptance Testing (UAT) | Penyusunan dokumen formal UAT berstandar silabus P9, kuesioner skala Likert penerimaan sistem, serta lembar kerja eksekusi pengujian manual untuk seluruh 4 anggota kelompok. | [05-dokumen-uat-dan-pengujian-manual.md](docs/05-dokumen-uat-dan-pengujian-manual.md) |
 | **Pertemuan 10:** Otomatisasi Pengujian (Automation) | Pengembangan pengujian E2E berbasis **Cypress** (`cypress/e2e/galeri-art-blackbox.cy.js`) dan skrip Node.js Native API (`tests/run-blackbox-tests.js`) terintegrasi pada GitHub Actions CI/CD. | [galeri-art-blackbox.cy.js](cypress/e2e/galeri-art-blackbox.cy.js) |
@@ -58,21 +58,21 @@ Berdasarkan silabus dan materi perkuliahan resmi mata kuliah **Testing dan QA Pe
 | **Pertemuan 12:** Pengujian API (API Testing) | Pengujian endpoint otentikasi internal NextAuth (`/api/auth/csrf` dan `/api/auth/callback/credentials`) untuk validasi token kriptografis. | [automated-test-report.md](reports/automated-test-report.md) |
 | **Pertemuan 13:** Pengujian Performa (Performance Testing) | Pengukuran waktu respon server (TTFB) dan total waktu muat halaman katalog karya seni (Tercatat ~168 ms s.d. 245 ms, jauh di bawah batas $< 3.5\text{s}$). | [dashboard.html](reports/dashboard.html) |
 | **Pertemuan 14:** Pengujian Keamanan (Security Testing) | Verifikasi proteksi Anti-CSRF token, penolakan permintaan login liar (`error=MissingCSRF`), sanitasi injeksi tag script XSS, dan sertifikat SSL/HTTPS. | [03-test-cases-black-box.md](docs/03-test-cases-black-box.md) |
-| **Pertemuan 15:** Manajemen Bug & Defect Tracking | Pelaporan cacat riil sistem **`DEF-001`**: *Unhandled Server Exception (HTTP 500)* pada akses slug dinamis yang tidak ada di database, disertai rekomendasi teknis `notFound()`. | [manual-test-execution-report.md](reports/manual-test-execution-report.md) |
+| **Pertemuan 15:** Manajemen Bug & Defect Tracking | Pelaporan cacat riil sistem **`DEF-001`** s.d. **`DEF-004`**: HTTP 500 pada slug tidak terdaftar (`DEF-001`), gagal kirim OTP login email (`DEF-002`), sorting "Harga terendah" tidak akurat (`DEF-003`), serta bio seniman & sebagian filter kategori tidak sesuai (`DEF-004`), lengkap dengan rekomendasi perbaikan. | [manual-test-execution-report.md](reports/manual-test-execution-report.md) |
 | **Pertemuan 16:** Dokumentasi Pengujian Standar ISO | Penyusunan laporan uji berstandar **ISO/IEC/IEEE 29119** (*Test Plan, Test Strategy, Test Case Specification, Defect Report, & Summary Report*). | [01-test-plan-iso-29119.md](docs/01-test-plan-iso-29119.md) |
 
 ---
 
 ## 📅 Timeline Proyek & Target Milestone (H-7 Sebelum UAS)
 
-Proyek ini dirancang dalam 5 minggu kerja intensif dan 1 minggu persiapan sidang UAS:
+Proyek ini disusun dalam **8 fase kerja (`W1` s.d. `W8`, 09 November – 19 Desember 2026)** dan seluruh progresnya telah **selesai 100%** per 11 Desember 2026:
 * **Target Laporan Akhir Selesai 100% (H-7):** **Sabtu, 12 Desember 2026**
 * **Hari H Ujian Akhir Semester (UAS):** **Sabtu, 19 Desember 2026**
 
 👉 **Unduh Berkas Timeline & Visual Gantt Chart:**
 - 📑 **[Buka Dokumen Timeline Lengkap (PDF)](timeline/timeline-qa-galeri-art.pdf)** — Dokumen resmi landscape A4 memuat visual Gantt Chart dan matriks jadwal.
 - 📊 **[Buka Matriks & Gantt Sheet (Excel)](timeline/timeline-qa-galeri-art.xlsx)** — Lembar kerja Excel interaktif berisikan alur WBS, PIC, durasi hari, dan progress bar.
-- 📝 **[Baca Rencana Kerja Mingguan (Markdown)](timeline/timeline-proyek.md)** — Uraian deskriptif per minggu (W1 s.d. W6).
+- 📝 **[Baca Rencana Kerja Mingguan (Markdown)](timeline/timeline-proyek.md)** — Uraian deskriptif rencana kerja proyek.
 
 ---
 
@@ -80,7 +80,7 @@ Proyek ini dirancang dalam 5 minggu kerja intensif dan 1 minggu persiapan sidang
 
 Sesuai silabus perkuliahan dan instruksi penugasan di mana **setiap anggota wajib memahami alur utuh (*end-to-end flow*) dan melakukan testing manual secara lengkap**, seluruh 4 anggota kelompok (Bagas, Hafizh, Aditya, Syaifa) menguji **seluruh 21 skenario fitur** pada portal [Galeri.art](https://galeri.art/):
 
-* 📊 **[Unduh Dokumen UAT Format Excel (dokumen-uat-galeri-art.xlsx)](docs/dokumen-uat-galeri-art.xlsx):** Lembar kerja Microsoft Excel berisikan tab Ringkasan/Panduan, 4 tab kasus uji anggota kelompok (masing-masing memuat 21 skenario fitur lengkap siap uji dengan kolom hasil pengamatan kosong untuk diisi mandiri), rumus kelulusan otomatis, dan kuesioner skala Likert penerimaan sistem.
+* 📊 **[Unduh Dokumen UAT Format Excel (dokumen-uat-galeri-art.xlsx)](docs/dokumen-uat-galeri-art.xlsx):** Lembar kerja Microsoft Excel berisikan tab Ringkasan/Panduan, 4 tab kasus uji anggota kelompok (masing-masing memuat 21 skenario fitur lengkap yang diisi mandiri berdasarkan hasil pengujian), rumus kelulusan otomatis, dan kuesioner skala Likert penerimaan sistem. Seluruh **84/84 skenario** telah dieksekusi oleh 4 anggota (rekap lengkap tersaji di BAB IV Laporan Tugas Akhir).
 * 📘 **[Dokumen Master UAT & Manual Testing (Format Markdown)](docs/05-dokumen-uat-dan-pengujian-manual.md):** Dokumentasi formal naratif memuat 21 skenario uji UAT alur penuh, kriteria penerimaan sistem, exit criteria, dan panduan teknis.
 * 👤 **Lembar Kerja & Log Riwayat Aktivitas Seluruh Anggota:**
   - [activity-bagas-afrizal.md](docs/activity-bagas-afrizal.md) — Log Rekam Jejak Progres Project Lead Bagas Afrizal
@@ -121,9 +121,8 @@ Seluruh berkas telah distandarisasi menggunakan penamaan bersih (*clean kebab-ca
 ```
 analisis-pengujian-sistem/
 ├── README.md                                  # Pintu masuk utama & ringkasan eksekutif proyek
-├── laporan-akhir-pengujian-sistem.pdf         # Laporan Akhir Resmi standar akademik (bisa dibuka langsung di GitHub)
-├── laporan-akhir-pengujian-sistem.docx        # Laporan Akhir Resmi format Microsoft Word (.docx)
-├── laporan-lengkap-pengujian-sistem.md        # Naskah laporan versi Markdown BAB I s.d. BAB V + Daftar Pustaka
+├── laporan-tugas-akhir-galeri-art.pdf         # Laporan Tugas Akhir format skripsi (bisa dibuka langsung di GitHub)
+├── laporan-tugas-akhir-galeri-art.docx        # Laporan Tugas Akhir format Microsoft Word (.docx)
 ├── presentasi-pengujian-sistem.md             # Panduan slide presentasi & speaking notes sidang UAS
 ├── docs/                                      # Dokumen standar penjaminan mutu ISO & UAT
 │   ├── 01-test-plan-iso-29119.md              # Dokumen Rencana Pengujian (Test Plan & Strategy)
@@ -140,7 +139,7 @@ analisis-pengujian-sistem/
 │   ├── manual-test-execution-report.md        # Laporan pengujian manual & log Defect DEF-001
 │   ├── automated-test-report.md               # Laporan hasil automasi testing
 │   ├── automated-test-results.json            # Data mentah eksekusi pengujian (JSON)
-│   ├── wawancara-qa-profesional.md            # Transkrip lengkap wawancara Senior QA Engineer
+│   ├── wawancara-qa-profesional.md            # Resume wawancara praktisi QA (Luqman Hanung Asidiq)
 │   └── dashboard.html                         # Dashboard visual interaktif hasil uji ISO 25010
 ├── cypress/                                   # Suite pengujian otomatis E2E berbasis Cypress
 │   ├── e2e/
@@ -149,6 +148,7 @@ analisis-pengujian-sistem/
 │       └── e2e.js                             # Konfigurasi dukungan global Cypress
 ├── cypress.config.js                          # Konfigurasi Cypress (baseUrl, viewport, timeout)
 ├── package.json                               # Manifest dependensi & skrip npm Cypress
+├── package-lock.json                          # Lockfile npm (wajib untuk CI GitHub Actions)
 ├── tests/                                     # Kode sumber skrip automasi API/HTTP ringan
 │   └── run-blackbox-tests.js                  # Skrip runner pengujian otomatis (Node.js)
 ├── timeline/                                  # Rencana kerja & visualisasi jadwal proyek
@@ -248,5 +248,5 @@ Proyek pengujian ini mengadopsi dua pilar standar internasional resmi dari ISO (
 
 | Standar | Peran Utama | Pertanyaan Kunci | Wujud Penerapan di Proyek Kita |
 | :--- | :--- | :--- | :--- |
-| **ISO/IEC 25010:2023** | **Model Kualitas Produk** (*Product Quality*) | *"Seberapa baik, cepat, aman, dan andal website Galeri.art yang kita uji?"* | Penilaian 5 karakteristik mutu, formula skor kelayakan, dan dashboard visual di [02-metrik-kualitas-iso-25010-2023.md](file:///Users/user/Documents/Unpam/Semester%207/TESTING%20%26%20QA/project/analisis-pengujian-sistem/docs/02-metrik-kualitas-iso-25010-2023.md) & [dashboard.html](file:///Users/user/Documents/Unpam/Semester%207/TESTING%20%26%20QA/project/analisis-pengujian-sistem/reports/dashboard.html). |
-| **ISO/IEC/IEEE 29119** | **Tata Kelola & Dokumentasi Pengujian** (*Testing Process & Docs*) | *"Bagaimana urutan kerja, format rencana, dan dokumentasi pengujian QA yang baku?"* | Kerangka kerja Test Plan di [01-test-plan-iso-29119.md](file:///Users/user/Documents/Unpam/Semester%207/TESTING%20%26%20QA/project/analisis-pengujian-sistem/docs/01-test-plan-iso-29119.md), format skenario kasus uji, dan lembar kerja UAT [dokumen-uat-galeri-art.xlsx](file:///Users/user/Documents/Unpam/Semester%207/TESTING%20%26%20QA/project/analisis-pengujian-sistem/docs/dokumen-uat-galeri-art.xlsx). |
+| **ISO/IEC 25010:2023** | **Model Kualitas Produk** (*Product Quality*) | *"Seberapa baik, cepat, aman, dan andal website Galeri.art yang kita uji?"* | Penilaian 5 karakteristik mutu, formula skor kelayakan, dan dashboard visual di [02-metrik-kualitas-iso-25010-2023.md](docs/02-metrik-kualitas-iso-25010-2023.md) & [dashboard.html](reports/dashboard.html). |
+| **ISO/IEC/IEEE 29119** | **Tata Kelola & Dokumentasi Pengujian** (*Testing Process & Docs*) | *"Bagaimana urutan kerja, format rencana, dan dokumentasi pengujian QA yang baku?"* | Kerangka kerja Test Plan di [01-test-plan-iso-29119.md](docs/01-test-plan-iso-29119.md), format skenario kasus uji, dan lembar kerja UAT [dokumen-uat-galeri-art.xlsx](docs/dokumen-uat-galeri-art.xlsx). |
